@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011046-9231-EveryHyperbolicSomborMaximizerHasAUniversalVertex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every order $n$ and cyclomatic number $\\ell\\ge 1$, let $\\mathcal{G}_{n,\\ell}$ be the class of finite connected simple graphs of order $n$ and cyclomatic number $\\ell$. Is it true that every graph $G\\in\\mathcal{G}_{n,\\ell}$ with $\\operatorname{HSO}(G)\\ge \\operatorname{HSO}(H)$ for every $H\\in\\mathcal{G}_{n,\\ell}$ has a vertex adjacent to every other vertex of $G$?",
+          "title": "A universal vertex in every hyperbolic Sombor maximizer",
+          "value": "The conjecture asks whether maximization of a degree-based graph index forces a universal vertex in every extremal graph once the order and cyclomatic number are fixed."
+        },
+        "zh": {
+          "statement": "对任意阶数 $n$ 和圈秩 $\\ell\\ge 1$，令 $\\mathcal{G}_{n,\\ell}$ 为所有阶数为 $n$、圈秩为 $\\ell$ 的有限连通简单图组成的类。若图 $G\\in\\mathcal{G}_{n,\\ell}$ 对每个 $H\\in\\mathcal{G}_{n,\\ell}$ 都满足 $\\operatorname{HSO}(G)\\ge \\operatorname{HSO}(H)$，那么 $G$ 是否必有一个顶点与其余每个顶点相邻？",
+          "title": "每个双曲 Sombor 指数最大化图中的全邻顶点",
+          "value": "这个猜想问的是，在阶数和圈秩固定时，双曲 Sombor 指数达到最大值能否保证每个极值图都有一个全邻顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abeer M. Albalahi",
+          "Shibsankar Das",
+          "Akbar Ali",
+          "Jayjit Barman",
+          "Amjad E. Hamza"
+        ],
+        "locator": "Conjecture 4.1 in Section 4 on page 115, the hyperbolic Sombor maximization assertion.",
+        "path": "README.md",
+        "prior_credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman and Amjad E. Hamza jointly proposed this assertion in their 2025 article.",
+        "revision": "66593f8c0130e5df0a023fde1212b9d503b50334",
+        "sha256": "d63affdefb46e214bb65f1d8999d12a6b40ae20845c6fab97e4b6522ed486c22"
+      },
+      "state": "preparing",
+      "target_digest": "1ad2b20ca6eff4d1c8730967279f0a3af93922b7bb853021916c9c24fbe087dc"
+    }
+  }
 }
