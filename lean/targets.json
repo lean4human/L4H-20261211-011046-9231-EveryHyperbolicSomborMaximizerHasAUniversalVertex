@@ -24,6 +24,30 @@
           "value": "这个猜想问的是，在阶数和圈秩固定时，双曲 Sombor 指数达到最大值能否保证每个极值图都有一个全邻顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "不可实现的阶数与圈秩组合给出空比较类。正圈秩排除树。参加求和的端点度均为正，非严格比较涵盖并列最大值。",
+        "correspondence": {
+          "conclusion": "每个取到最大 HSO 值的图 G 存在一个顶点与 G 的其余所有顶点相邻。",
+          "correspondence": "在 Fin n 上重标保留邻接及两项不变量。hso H ≤ hso G 保留原文的最大化方向，w ≠ v 保留与其他顶点相邻的条件。",
+          "definitions": "第 109 页对各边求和，单项分子为两端度数平方和的平方根，分母为较小端点度数。第 115 页将圈秩定义为使图无圈所需删除的最少边数。",
+          "hypotheses": "对任意固定阶数及正圈秩，G 为有限连通简单图，并且其 HSO 值至少等于任意同阶同圈秩的连通简单图 H 的 HSO。",
+          "reviewer": "site-review-4JsCOB46cGYGU8A_hyntBDuy577Cd8XMOPpsuljId3I",
+          "scope": "完整保留猜想 4.1 的 HSO 最大化分支及全部正圈秩。原文另行提出 CDSO 最小化断言、极值图完整刻画问题以及猜想 4.2。",
+          "source_statement": "2025 年期刊版第 4 节第 115 页，猜想 4.1。原句为 “A graph minimizing (maximizing, respectively) the CDSO index (HSO index, respectively) among fixed-order connected graphs with cyclomatic number ℓ(≥ 1) has a vertex adjacent to all other vertices.”"
+        },
+        "dependencies": "静态核对所用 Mathlib 对象包括有限简单图、无序边、度数、实数平方根、自然数下确界和无圈谓词。",
+        "domains": "阶数与圈秩为自然数，顶点在 Fin n 中，HSO 为实数。每个 n 阶有限简单图的同构类都可在 Fin n 上表示。",
+        "evidence": {
+          "audit_sha256": "4764180a44d1fe2ac13eeffa3dbd7c0b15a9a719993bf48870ff2c366b59fa32",
+          "owner_pull_request": 1,
+          "proposal_sha256": "125c7495f3363a826ba8560f0de3b0d8a1bc19209cf90aed93caeb5adabf746d"
+        },
+        "nonvacuity": "三阶单圈类含三角形。一般地，Fin n 上非空的比较类有限，所以有最大化图。",
+        "preparer": "site-publication-80b6ae18859247c615bcdf7ceb48fe39e5d7e904",
+        "reviewer": "site-review-4JsCOB46cGYGU8A_hyntBDuy577Cd8XMOPpsuljId3I",
+        "source_sha256": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda",
+        "target_digest": "1ad2b20ca6eff4d1c8730967279f0a3af93922b7bb853021916c9c24fbe087dc"
+      },
       "source": {
         "authors": [
           "Abeer M. Albalahi",
@@ -38,7 +62,7 @@
         "revision": "80b6ae18859247c615bcdf7ceb48fe39e5d7e904",
         "sha256": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ad2b20ca6eff4d1c8730967279f0a3af93922b7bb853021916c9c24fbe087dc"
     }
   }
