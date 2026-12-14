@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every order $n$ and cyclomatic number $\\ell\\ge 1$, let $\\mathcal{G}_{n,\\ell}$ be the class of finite connected simple graphs of order $n$ and cyclomatic number $\\ell$.",
+      "id": "graph_class",
+      "lean_fragment": "∀ (n ℓ : ℕ), 1 ≤ ℓ →\n      ∀ (G : SimpleGraph (Fin n)), G.Connected → cyclomaticNumber G = ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the cyclomatic number is the minimum number of edges whose deletion makes the graph acyclic.",
+      "id": "cyclomatic_number",
+      "lean_fragment": "let cyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n    sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n      s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges (s : Set (Sym2 (Fin n)))).IsAcyclic}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{HSO}(G)=\\sum_{uv\\in E(G)}\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\min\\{d_G(u),d_G(v)\\}},\n$$",
+      "id": "hso_definition",
+      "lean_fragment": "let hso {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ :=\n    G.edgeFinset.sum (fun e =>\n      Sym2.lift\n        ⟨(fun u v =>\n            Real.sqrt ((G.degree u : ℝ) ^ 2 + (G.degree v : ℝ) ^ 2) /\n              min (G.degree u : ℝ) (G.degree v : ℝ)),\n          (fun u v => by\n            dsimp\n            rw [add_comm, min_comm])⟩ e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every graph $G\\in\\mathcal{G}_{n,\\ell}$ with $\\operatorname{HSO}(G)\\ge \\operatorname{HSO}(H)$ for every $H\\in\\mathcal{G}_{n,\\ell}$",
+      "id": "maximizer",
+      "lean_fragment": "(∀ H : SimpleGraph (Fin n),\n          H.Connected → cyclomaticNumber H = ℓ → hso H ≤ hso G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has a vertex adjacent to every other vertex of $G$?",
+      "id": "universal_vertex",
+      "lean_fragment": "∃ v : Fin n, ∀ w : Fin n, w ≠ v → G.Adj v w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80b6ae18859247c615bcdf7ceb48fe39e5d7e904",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the HSO maximization branch over finite connected simple graphs and defines the edge sum, cyclomatic number and universal-vertex property.",
+      "credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman and Amjad E. Hamza proposed the assertion in Conjecture 4.1 of their 2025 paper On the hyperbolic Sombor index and its counterpart.",
+      "motivation": "The conjecture asks whether attaining the maximum hyperbolic Sombor index at fixed order and positive cyclomatic number forces a vertex adjacent to all others.",
+      "statement": "For every order $n$ and cyclomatic number $\\ell\\ge 1$, let $\\mathcal{G}_{n,\\ell}$ be the class of finite connected simple graphs of order $n$ and cyclomatic number $\\ell$. Is it true that every graph $G\\in\\mathcal{G}_{n,\\ell}$ with $\\operatorname{HSO}(G)\\ge \\operatorname{HSO}(H)$ for every $H\\in\\mathcal{G}_{n,\\ell}$ has a vertex adjacent to every other vertex of $G$?",
+      "title": "A universal vertex in every hyperbolic Sombor maximizer"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述双曲 Sombor 指数最大化分支，明确给出无向边求和、圈秩、类内极值比较和全邻顶点条件。",
+      "credit": "Abeer M. Albalahi、Shibsankar Das、Akbar Ali、Jayjit Barman 与 Amjad E. Hamza 在 2025 年论文《On the hyperbolic Sombor index and its counterpart》的猜想 4.1 中共同提出该断言。",
+      "motivation": "原猜想问，在阶数和正圈秩固定时，双曲 Sombor 指数达到最大值是否保证图有一个全邻顶点。",
+      "statement": "对任意阶数 $n$ 和圈秩 $\\ell\\ge 1$，令 $\\mathcal{G}_{n,\\ell}$ 为所有阶数为 $n$、圈秩为 $\\ell$ 的有限连通简单图组成的类。若图 $G\\in\\mathcal{G}_{n,\\ell}$ 对每个 $H\\in\\mathcal{G}_{n,\\ell}$ 都满足 $\\operatorname{HSO}(G)\\ge \\operatorname{HSO}(H)$，那么 $G$ 是否必有一个顶点与其余每个顶点相邻？",
+      "title": "每个双曲 Sombor 指数最大化图中的全邻顶点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011046-9231-EveryHyperbolicSomborMaximizerHasAUniversalVertex",
+  "review_scope": {
+    "boundary_cases": "不可实现的阶数与圈秩组合给出空比较类。正圈秩排除树。参加求和的端点度均为正，非严格比较涵盖并列最大值。",
+    "correspondence": {
+      "conclusion": "每个取到最大 HSO 值的图 G 存在一个顶点与 G 的其余所有顶点相邻。",
+      "correspondence": "在 Fin n 上重标保留邻接及两项不变量。hso H ≤ hso G 保留原文的最大化方向，w ≠ v 保留与其他顶点相邻的条件。",
+      "definitions": "第 109 页对各边求和，单项分子为两端度数平方和的平方根，分母为较小端点度数。第 115 页将圈秩定义为使图无圈所需删除的最少边数。",
+      "hypotheses": "对任意固定阶数及正圈秩，G 为有限连通简单图，并且其 HSO 值至少等于任意同阶同圈秩的连通简单图 H 的 HSO。",
+      "reviewer": "site-review-4JsCOB46cGYGU8A_hyntBDuy577Cd8XMOPpsuljId3I",
+      "scope": "完整保留猜想 4.1 的 HSO 最大化分支及全部正圈秩。原文另行提出 CDSO 最小化断言、极值图完整刻画问题以及猜想 4.2。",
+      "source_statement": "2025 年期刊版第 4 节第 115 页，猜想 4.1。原句为 “A graph minimizing (maximizing, respectively) the CDSO index (HSO index, respectively) among fixed-order connected graphs with cyclomatic number ℓ(≥ 1) has a vertex adjacent to all other vertices.”"
+    },
+    "dependencies": "静态核对所用 Mathlib 对象包括有限简单图、无序边、度数、实数平方根、自然数下确界和无圈谓词。",
+    "domains": "阶数与圈秩为自然数，顶点在 Fin n 中，HSO 为实数。每个 n 阶有限简单图的同构类都可在 Fin n 上表示。",
+    "nonvacuity": "三阶单圈类含三角形。一般地，Fin n 上非空的比较类有限，所以有最大化图。",
+    "preparer": "site-publication-80b6ae18859247c615bcdf7ceb48fe39e5d7e904",
+    "reviewer": "site-review-4JsCOB46cGYGU8A_hyntBDuy577Cd8XMOPpsuljId3I",
+    "source_sha256": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda",
+    "target_digest": "1ad2b20ca6eff4d1c8730967279f0a3af93922b7bb853021916c9c24fbe087dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abeer M. Albalahi",
+      "Shibsankar Das",
+      "Akbar Ali",
+      "Jayjit Barman",
+      "Amjad E. Hamza"
+    ],
+    "locator": "Conjecture 4.1 in Section 4 on page 115, the hyperbolic Sombor maximization assertion.",
+    "path": "README.md",
+    "prior_credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman and Amjad E. Hamza jointly proposed this assertion in their 2025 article.",
+    "revision": "80b6ae18859247c615bcdf7ceb48fe39e5d7e904",
+    "sha256": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda"
+  },
+  "source_digest": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda",
+  "sources": {
+    "README.md": {
+      "sha256": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let hso {n : ℕ} (G : SimpleGraph (Fin n)) : ℝ :=\n    G.edgeFinset.sum (fun e =>\n      Sym2.lift\n        ⟨(fun u v =>\n            Real.sqrt ((G.degree u : ℝ) ^ 2 + (G.degree v : ℝ) ^ 2) /\n              min (G.degree u : ℝ) (G.degree v : ℝ)),\n          (fun u v => by\n            dsimp\n            rw [add_comm, min_comm])⟩ e)\n  let cyclomaticNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n    sInf {k : ℕ | ∃ s : Finset (Sym2 (Fin n)),\n      s ⊆ G.edgeFinset ∧ s.card = k ∧ (G.deleteEdges (s : Set (Sym2 (Fin n)))).IsAcyclic}\n  exact\n    ∀ (n ℓ : ℕ), 1 ≤ ℓ →\n      ∀ (G : SimpleGraph (Fin n)), G.Connected → cyclomaticNumber G = ℓ →\n        (∀ H : SimpleGraph (Fin n),\n          H.Connected → cyclomaticNumber H = ℓ → hso H ≤ hso G) →\n        ∃ v : Fin n, ∀ w : Fin n, w ≠ v → G.Adj v w\n",
+    "state": "preparing",
+    "target_digest": "1ad2b20ca6eff4d1c8730967279f0a3af93922b7bb853021916c9c24fbe087dc"
+  },
+  "target_id": "proposition"
+}
