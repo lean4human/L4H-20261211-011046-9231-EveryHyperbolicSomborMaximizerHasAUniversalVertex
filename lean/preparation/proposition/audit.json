@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "不可实现的阶数与圈秩组合给出空图类，该组合下没有需要判断的极值图。",
+      "clause": "graph_class",
+      "conclusion": "对每个合格 G，若其指数为类内最大值，便要求该图包含全邻顶点。",
+      "definitions": "Fin n 给出恰好 n 个标号，SimpleGraph 给出对称且无自环的邻接关系。任意同阶有限简单图均可重标。",
+      "dependencies": "原文第 109 页约定有限简单图，第 115 页把比较类限制为阶数固定的连通图。",
+      "hypotheses": "1 ≤ ℓ、G.Connected、cyclomaticNumber G = ℓ 给出原文要求的正圈秩和连通性。",
+      "nonvacuity": "三角形是三阶且圈秩为一的连通简单图，所以外层量词有实际满足假设的图。",
+      "quantifiers": "依次量化每个自然数阶数 n、每个正自然数圈秩 ℓ 和每个合格图 G。",
+      "scope_and_credit": "猜想 4.1 由 Albalahi、Das、Ali、Barman 和 Hamza 共同提出，图类用于该猜想的 HSO 最大化断言。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 G 已无圈，空边集即可见证最小值为零。外层 ℓ ≥ 1 排除了这类图。",
+      "clause": "cyclomatic_number",
+      "conclusion": "得到的同一个圈秩定义用来检验候选图 G 和比较图 H 是否都具有圈秩 ℓ。",
+      "definitions": "sInf 作用于所有可行的基数 k，见证是基数为 k 的边集及删边后无圈的条件。",
+      "dependencies": "直接使用边的有限集合、集合基数、SimpleGraph.deleteEdges 和 IsAcyclic 实现原文定义。",
+      "hypotheses": "s ⊆ G.edgeFinset 把可删的边限制在原图边集内，符合第 115 页定义。",
+      "nonvacuity": "删去全部边总能得到无圈图，因此自然数基数的可行集合非空，sInf 取得最小值。",
+      "quantifiers": "最小值遍历 G 的边集中能够删去的所有无向边子集对应的自然数基数。",
+      "scope_and_credit": "最少删边数的定义位于第 4 节第 115 页，适用于 HSO 分支的每个候选图和比较图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "交换两个端点保持平方和及最小值不变。无边图的求和为空，结果为零。",
+      "clause": "hso_definition",
+      "conclusion": "所得实值指数正是用于比较候选图 G 和同类图 H 的双曲 Sombor 指数。",
+      "definitions": "对两端点的度转为实数，取度数平方和的非负平方根，再除以较小的端点度数。",
+      "dependencies": "Sym2.lift 使用加法及最小值的交换律升到无序对，Real.sqrt 给出实数平方根。",
+      "hypotheses": "只有相邻顶点才是求和项的端点，所以两个度数均至少为一，分母严格为正。",
+      "nonvacuity": "三角形的每个顶点度为二，每一条边给出 √2，故总和为 3√2。",
+      "quantifiers": "G.edgeFinset 的求和对每条无向边恰计一次，每次选取该边的两个端点。",
+      "scope_and_credit": "第 1 节第 109 页的 HSO 以较小端点度数为分母。同页定义的 CDSO 以较大端点度数为分母。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H 可取 G，此时等号成立。非严格不等式也保留互不相同的并列最大化图。",
+      "clause": "maximizer",
+      "conclusion": "该条件等价于 G 达到整个比较类的 HSO 最大值，适用于每个取得最大值的图。",
+      "definitions": "两语题面 HSO(G) ≥ HSO(H) 与 Lean 中 hso H ≤ hso G 是同一个大小关系。",
+      "dependencies": "两侧调用同一个实值 HSO 定义，比较阶数与正圈秩来自外层量词。",
+      "hypotheses": "H.Connected 和 cyclomaticNumber H = ℓ 明确保证比较图与候选图同阶、连通、同圈秩。",
+      "nonvacuity": "Fin n 上的简单图种类有限，非空比较类的 HSO 值必能达到最大值。",
+      "quantifiers": "对每个候选 G，比较条件全称量化同一个 Fin n 上的每个合格 H。",
+      "scope_and_credit": "第 115 页猜想 4.1 的 respectively 将 HSO 与最大化相配，将 CDSO 与最小化相配。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "w ≠ v 排除顶点自身，符合原文 all other vertices 以及简单图无自环的约定。",
+      "clause": "universal_vertex",
+      "conclusion": "存在顶点 v 且每个其他顶点 w 都与它相邻，逐项对应原文的结论。",
+      "definitions": "G.Adj v w 是候选极值图自身的邻接关系，给出的就是全邻顶点性质。",
+      "dependencies": "结论沿用候选图的 SimpleGraph 邻接关系及 Fin n 顶点类型。",
+      "hypotheses": "全邻顶点结论作用于每个满足图类条件和类内 HSO 最大值条件的候选图。",
+      "nonvacuity": "三角形有全邻顶点。四边形环是四阶圈秩一的连通简单图且没有全邻顶点，说明结论对图类有实质约束。",
+      "quantifiers": "存在候选图 G 的一个顶点 v，对所有不同于 v 的顶点 w 均要求邻接。",
+      "scope_and_credit": "第 115 页猜想 4.1 明确提出该结构性质。该节另有完整极值图刻画问题及猜想 4.2。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "125c7495f3363a826ba8560f0de3b0d8a1bc19209cf90aed93caeb5adabf746d",
+  "repository": "lean4human/L4H-20261211-011046-9231-EveryHyperbolicSomborMaximizerHasAUniversalVertex",
+  "reviewer_operation": "site-review-4JsCOB46cGYGU8A_hyntBDuy577Cd8XMOPpsuljId3I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结稿登记的五位作者与固定期刊版一致，DOI 为 10.47443/dml.2025.176。第 109 页的定义及第 115 页猜想 4.1 确定了 HSO 分支的完整范围。证明冻结命题即可回答每个最大化图均有全邻顶点，否证则给出类内一个缺少全邻顶点的最大化图。中文纯文本题名与同版管理详情一致。两语假设字段的独立公式与冻结 README 逐字相符。登记的 KaTeX 0.19.1 对每种语言的 14 条行内公式和 1 条独立公式均成功渲染，无错误或警告。",
+  "source_digest": "b3381eb4abbc10ed0ce477f8ed12e905b7a62e59f1c475972d928ecf35108fda",
+  "target_id": "proposition"
+}
